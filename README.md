@@ -1,3 +1,7 @@
+## Robert Hildebrand
+
+[AI-generated papers](AI-papers/) · [Source repository](https://github.com/RobertHildebrand/AI-papers)
+
 ## Welcome to GitHub Pages
 
 You can use the [editor on GitHub](https://github.com/RobertHildebrand/RobertHildebrand.github.io/edit/main/README.md) to maintain and preview the content for your website in Markdown files.

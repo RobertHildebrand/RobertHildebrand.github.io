@@ -2,6 +2,7 @@
 from pathlib import Path
 from papers import papers
 import figure
+from indexer import directory,highlights,count
 base='https://github.com/RobertHildebrand/AI-papers'
 icons={'go':'M5 15 15 5M5 5h10v10','doc':'M4 2h8l4 4v12H4z M11 2v5h5 M7 10h6 M7 13h5','search':'M14 14l4 4 M15 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0','down':'M5 8l5 5 5-5','link':'M8 13l-1 1a3 3 0 1 1-4-4l4-4a3 3 0 0 1 4 0 M12 7l1-1a3 3 0 1 1 4 4l-4 4a3 3 0 0 1-4 0 M7 11l6-2'}
 def icon(name):
@@ -20,8 +21,9 @@ out=f'''<!doctype html>
 <div class="eyebrow">Discrete mathematics &amp; optimization</div>
 <h1>AI-generated <em>papers</em></h1>
 <p>Explore the questions, key lemmas and proof ideas behind these working drafts in integer programming and discrete geometry.</p>
-<div class="stats"><b>{len(papers)}</b> papers <i></i> <b>4</b> companion notes <i></i> <b>4</b> Lean projects</div></div>
+<div class="stats"><b>{len(papers)}</b> papers <i></i> <b>4</b> companion notes <i></i> <b>4</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a></div>
 <img class="solid" src="solid.svg" alt="Projection of the convex hull of the 24 signed permutations of (2, 1, 1)" width="480" height="328"></div></div>
+<div id="switcher" class="wrap"><a href="#papers">Papers</a><a href="#results">Theorems &amp; lemmas <span>{count}</span></a></div>
 <section class="wrap" id="papers" aria-label="Paper catalog">
 <div class="tools"><div class="tabs" role="group" aria-label="Filter by topic">'''
 for i,name in enumerate(['All papers','Geometry','Cutting planes','Integer programming','Complexity']):
@@ -44,6 +46,7 @@ for i,(key,topic,title,summary,result,steps,scope,notes) in enumerate(papers,1):
  <h2><a href="#{key}">{title}</a></h2><p>{summary}</p>
  <div class="actions">{' '.join(actions)}</div></div>
  <aside><div class="eyebrow">{label}</div><h3>{steps[0][0]}</h3><p>{steps[0][1]}</p></aside></div>
+ {highlights(key)}
  <details><summary><span>Results &amp; proof ideas</span><span>Close details</span>{icon("down")}</summary>
  <div class="more"><div><h3>Main result</h3><p>{result}</p></div><div><h3>{steps[1][0]}</h3><p>{steps[1][1]}</p></div>
  <div class="wide"><h3>Scope and verification</h3><p>{scope}</p></div>'''
@@ -53,7 +56,7 @@ for i,(key,topic,title,summary,result,steps,scope,notes) in enumerate(papers,1):
    out+=f'<div class="note">{link(key,file+".pdf",name+" ↗")} {link(key,file+".tex","LaTeX")}<p>{desc}</p></div>'
   out+='</div>'
  out+=f'</div></details></article>'
-out+=f'''</section></main><footer><div class="wrap"><div><h3>About this collection</h3>
+out+=f'''</section>{directory()}</main><footer><div class="wrap"><div><h3>About this collection</h3>
 <p>This collection includes AI-generated and AI-assisted working drafts. Inclusion does not imply peer review. The summaries describe the arguments in the manuscripts. Formal checks cover only the statements documented in each project.</p><a href="{base}/pulls">Contribute a correction {icon("go")}</a></div><a href="#top">Back to top ↑</a></div></footer></body></html>'''
 Path('index.html').write_text(out+'\n')
 home=out

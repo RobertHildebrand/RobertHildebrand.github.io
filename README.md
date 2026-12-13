@@ -2,7 +2,7 @@
 
 [Browse the research catalog](https://roberthildebrand.github.io/AI-papers/) · [Paper sources](https://github.com/RobertHildebrand/AI-papers)
 
-The homepage and the AI-papers page share a catalog. To add a paper, edit [papers.py](AI-papers/_catalog/papers.py). Run the following from the site repository root with Python 3.9 or newer.
+The homepage and the AI-papers page share a catalog. To add a paper, edit [papers.py](AI-papers/_catalog/papers.py). Index selected statements in [results.py](AI-papers/_catalog/results.py). Keep the source revision pinned and verify the line ranges when updating it. The first two entries for each paper are also displayed in the paper catalog. Run the following from the site repository root with Python 3.9 or newer.
 
 ```sh
 cd AI-papers

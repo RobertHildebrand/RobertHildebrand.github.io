@@ -70,3 +70,22 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 filter()
 filterClaims()
 deepLink()
+
+ 
+// Robotics is a separate collection. Keep the paper and theorem filters independent.
+{
+  const gallery='/AI-papers/chained-stewart/gallery/'
+  const feature=document.createElement('section')
+  feature.id='robotics'
+  feature.className='wrap'
+  feature.setAttribute('aria-label','Robotics')
+  feature.innerHTML=`<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;margin:24px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--tint)">
+  <a href="${gallery}" style="flex:1 1 250px"><img alt="Chained robots raising a lattice tower" style="display:block;width:100%" src="${gallery}Ascent.jpg"></a>
+  <div style="flex:2 1 310px;padding:16px 20px"><div class="eyebrow">Robotics · 5 papers · 16 videos</div>
+  <h2 style="font:normal 30px/1.1 var(--serif);margin:8px 0">Chained Stewart platforms</h2>
+  <p style="color:var(--body);margin:6px 0 12px">Explore how a chain moves under load, climbs and works with other robots.</p>
+  <div style="display:flex;gap:8px 22px;flex-wrap:wrap"><a href="${gallery}">Watch the films →</a><a href="${gallery}#papers">Papers and code</a><a href="${gallery}Assembler.html">Compare designs</a></div></div></div>`
+  byId('switcher').before(feature)
+  if(location.hash==='#robotics')feature.scrollIntoView()
+}
+

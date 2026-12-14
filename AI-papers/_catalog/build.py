@@ -10,23 +10,25 @@ def icon(name):
 def link(key,path,label):
  mode='tree' if '.' not in path else 'blob'
  return f'<a href="{base}/{mode}/main/{key}/{path}">{label}</a>'
+lean_paths={k:'lean' for k in ('gradient-polytopes','lattice-flags','slope-theorem','quasiconvex-ip','graphic-tsp')}
+lean_paths['scored-dfs']='ScoredDFS.lean'
 out=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-generated papers · Robert Hildebrand</title>
-<meta name="description" content="Research drafts in discrete geometry, integer programming, complexity and cutting planes. Browse key lemmas, proof ideas, code and formalizations.">
+<meta name="description" content="Research drafts in graph algorithms, discrete geometry, integer programming, complexity and cutting planes. Browse key lemmas, proof ideas, code and formalizations.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="catalog.css"><script defer src="catalog.js"></script></head>
 <body id="top"><a href="#papers" class="skip">Skip to papers</a>
 <header><nav class="wrap"><a href="#top" class="brand"><img alt="" src="mark.svg" width="31" height="31">Robert Hildebrand</a><a href="{base}" class="repo">GitHub<span>repository</span> {icon("go")}</a></nav></header>
 <main><div class="band"><div class="wrap hero"><div class="intro">
 <div class="eyebrow">Discrete mathematics &amp; optimization</div>
 <h1>AI-generated <em>papers</em></h1>
-<p>Explore the questions, key lemmas and proof ideas behind these working drafts in integer programming and discrete geometry.</p>
-<div class="stats"><b>{len(papers)}</b> papers <i></i> <b>4</b> companion notes <i></i> <b>4</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a></div>
+<p>Explore the questions, key lemmas and proof ideas behind these working drafts in graph algorithms, integer programming and discrete geometry.</p>
+<div class="stats"><b>{len(papers)}</b> papers <i></i> <b>4</b> companion notes <i></i> <b>{sum(p[0] in lean_paths for p in papers)}</b> Lean projects</div><a class="jump" href="#results">Browse the {count} results &amp; questions →</a></div>
 <img class="solid" src="solid.svg" alt="Projection of the convex hull of the 24 signed permutations of (2, 1, 1)" width="480" height="328"></div></div>
 <div id="switcher" class="wrap"><a href="#papers">Papers</a><a href="#results">Theorems &amp; lemmas <span>{count}</span></a></div>
 <section class="wrap" id="papers" aria-label="Paper catalog">
 <div class="tools"><div class="tabs" role="group" aria-label="Filter by topic">'''
-for i,name in enumerate(['All papers','Geometry','Cutting planes','Integer programming','Complexity']):
+for i,name in enumerate(['All papers','Geometry','Cutting planes','Integer programming','Complexity','Graph algorithms']):
  out+=f'<button type="button" aria-pressed="{str(i==0).lower()}">{name}</button>'
 out+=f'''</div><label class="search">{icon("search")}<input type="search" aria-label="Search papers and lemmas" placeholder="Search papers &amp; lemmas"></label></div>
 <div id="result" role="status"></div><div id="empty" hidden>No matching papers. <button type="button">Clear filters</button></div>
@@ -37,10 +39,11 @@ for i,(key,topic,title,summary,result,steps,scope,notes) in enumerate(papers,1):
  if tex=='main.tex': actions.append(link(key,'main.pdf',icon('doc')+' PDF'))
  actions.append(link(key,tex,'LaTeX'))
  if key not in ('triangle-closure','gradient-polytopes'):actions.append(link(key,'citation.bib','BibTeX'))
- if key in ('gradient-polytopes','lattice-flags','slope-theorem','quasiconvex-ip'):actions.append(link(key,'lean','Lean'))
- checks={'lattice-flags':'check-edges.py','gradient-polytopes':'example.py','quantitative-helly':'code','reverse-convex-eth':'verify_reduction.py'}
+ if key in lean_paths:actions.append(link(key,lean_paths[key],'Lean'))
+ if key=='graphic-tsp':actions.append(link(key,'lean/TSP/Epsilon.lean','Lean for Theorem 1A'))
+ checks={'scored-dfs':'check_scored.py','lattice-flags':'check-edges.py','gradient-polytopes':'example.py','quantitative-helly':'code','reverse-convex-eth':'verify_reduction.py'}
  if key in checks:actions.append(link(key,checks[key],'Code'))
- label='Proof step' if key=='slope-theorem' else 'Key lemma'
+ label='Proof step' if key in ('slope-theorem','graphic-tsp') else 'Key lemma'
  out+=f'''<article id="{key}" data-topic="{topic}"><div class="entry">
  <div class="number">{i:02d}</div><div class="copy"><div class="topic">{topic}</div>
  <h2><a href="#{key}">{title}</a></h2><p>{summary}</p>

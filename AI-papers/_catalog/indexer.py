@@ -5,7 +5,11 @@ assert set(results)=={p[0] for p in papers}
 count=sum(map(len,results.values()))
 assert len({r[0] for group in results.values() for r in group})==count
 def anchor(key,source,lines):
- pin='0ccad81e7078c74a8c6bec79f84cd58c2c1cc023' if key=='quantitative-helly' else revision
+ pin={
+  'quantitative-helly':'0ccad81e7078c74a8c6bec79f84cd58c2c1cc023',
+  'graphic-tsp':'1a4408261143c809eb1115caef1a6522d576a206',
+  'scored-dfs':'1a4408261143c809eb1115caef1a6522d576a206',
+ }.get(key,revision)
  a,b=lines.split('-')
  return f'https://github.com/RobertHildebrand/AI-papers/blob/{pin}/{key}/{source}.tex#L{a}-L{b}'
 def highlights(key):

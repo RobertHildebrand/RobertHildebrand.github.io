@@ -1,6 +1,18 @@
 # Project, topic, title, summary, result, proof steps, scope, companion links
 papers=[]
 def paper(*info):papers.append(info)
+paper('graphic-tsp','Graph algorithms','A three-point bound for graphic TSP',
+'How long can a shortest closed walk visiting every vertex be, compared with the cut LP optimum? For connected simple unweighted graphs, this draft lowers the leading coefficient of Gupta, Sohrabi and Tunçel from 14524/10481 to 100643/72629, a reduction of about 0.002305%. A second bound uses the amount by which the LP optimum exceeds the vertex count.',
+'If L ≥ 1.10n, Theorem 1A gives ℓ/L &lt; 1.361774. At that same threshold, the better of the earlier uniform bound and equation (57) gives 1.366478. Both decimals are rounded up.',
+[('One matching for two bounds','Both estimates use the same matching of stars in a depth-first search tree. Its weight enters with opposite signs. Taking 41 copies of the first estimate and 519 of the second cancels both the weight and the LP excess. Two different matchings would leave a difference of unknown sign.'),
+('Why the optimum matters','Every vertex cut requires two units of capacity, so summing the singleton constraints gives L ≥ n. A larger lower bound on the optimum can strengthen the guarantee. A costly feasible solution alone cannot establish that lower bound.')],
+'Lean covers Theorems 1, 1A and 6. The draft bounds the optimum tour length and makes no new running-time claim.',[])
+paper('scored-dfs','Graph algorithms','Choosing a depth-first search for graphic TSP',
+'Can the order in which a depth-first search visits neighbors improve a tour guarantee? A score based on degree and previously visited neighbors gives a bound below 4/3 on simple k-vertex-connected graphs of maximum degree at most k + 1 for each fixed k ≥ 4.',
+'For k = 4, vertices may have degree four or five. The full class gets 69/52, a gain of 1/156 over 4/3. On the smaller class of 4-regular graphs, Gupta, Sohrabi and Tunçel’s 9/7 remains stronger.',
+[('Comparing available neighbors','For each back edge xy from a descendant y to an ancestor x, look back to the moment x chose the child leading to y. The search could still have chosen y. This gives one score comparison per back edge, and summing them controls the total cost.'),
+('Where connectivity enters','The proof uses cuts after deleting a vertex to control the cost of connections. A separate argument uses 4-vertex-connectivity to delete up to three vertices while retaining connectivity.')],
+'Lean checks nine finite numerical certificates. The graph argument connecting them to tours and the general formula for k remain outside the formalization.',[])
 paper('lattice-flags','Geometry','A sharp vertex bound for lattice 3-polytopes',
 'How many vertices can a lattice polytope have for a fixed volume? In dimension three the draft gives a sharp vertex bound, attained by a unimodular tetrahedron. Only 15 parameter triples remain for the conjecture E² ≤ 36U, where E counts edges and U is normalized volume.',
 'Write U = 6 vol(P) in lattice coordinates. The draft bounds the number of vertices by 4√U, edges by 33√(U/29), and facets by 22√(U/29). For U = 10,000 this permits 400 vertices, 612 edges and 408 facets. Each vertex can be the unique optimum of a linear objective.',

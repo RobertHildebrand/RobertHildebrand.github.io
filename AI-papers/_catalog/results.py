@@ -6,6 +6,15 @@ def group(key,source='main'):
   results.setdefault(key,[]).append((slug,kind,title,statement,lines,note))
  return add
 
+r=group('graphic-tsp')
+r('graphic-uniform','Theorem','A uniform bound for graphic TSP','For a connected simple unweighted graph on n ≥ 3 vertices, let ℓ be the shortest closed spanning walk length and L the cut LP optimum. Then <b>72629 ℓ ≤ 100643 L − 56547</b>. For n = 2 the subtraction is 56028.','51-80')
+r('graphic-excess','Theorem','Theorem 1A · A bound in terms of LP excess','For connected simple unweighted graphs with n ≥ 3, let ℓ denote the minimum length of a closed spanning walk and L the cut LP optimum. Suppose <b>L ≥ (1 + ε)n</b> with ε ≥ 0 and put s = ε/(1 + ε). Then ℓ/L is strictly below the minimum of 100643/72629, (14524 − 80s)/10481, (260 − 56s)/187 and (452791 − 105230s)/325476.','98-155')
+
+r=group('scored-dfs')
+r('scored-ratio','Theorem','Below 4/3 with two possible degrees','For each fixed k ≥ 4, a deterministic polynomial-time algorithm achieves a ratio <b>strictly below 4/3</b> on simple k-vertex-connected graphs of maximum degree at most k + 1. The same bound applies to the graphic subtour LP gap. For k = 4 the ratio is at most 69/52.','49-80')
+r('scored-back-edges','Lemma','A score inequality from back edges','Each back edge compares the score of the chosen child with the score of an available alternative. Summing bounds the total score charged to children by the sum of the score prefixes at the descendant endpoints.','447-464')
+r('scored-connectivity','Theorem','A weaker connectivity hypothesis','For k ≥ 4 the scored DFS bounds for degrees in {k, k + 1} and for k-regular graphs still hold on simple 4-vertex-connected graphs with the corresponding degrees if deleting any vertex leaves a (k − 1)-edge-connected graph.','643-664')
+
 r=group('lattice-flags')
 r('vertex','Theorem','Four times the square root of volume','Every full-dimensional lattice 3-polytope has at most <b>4√U vertices</b>, where U = 6 vol(P) in lattice coordinates. A unimodular tetrahedron gives equality.','20-41')
 r('faces','Theorem','Edges and facets in dimension three','With U = 6 vol(P), the edge count is at most <b>33√(U/29)</b> and the facet count at most <b>22√(U/29)</b>. Euler’s formula and the minimum degrees in the graph and its dual transfer the edge estimate to faces.','20-41')

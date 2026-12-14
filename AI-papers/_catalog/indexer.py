@@ -5,8 +5,9 @@ assert set(results)=={p[0] for p in papers}
 count=sum(map(len,results.values()))
 assert len({r[0] for group in results.values() for r in group})==count
 def anchor(key,source,lines):
+ pin='0ccad81e7078c74a8c6bec79f84cd58c2c1cc023' if key=='quantitative-helly' else revision
  a,b=lines.split('-')
- return f'https://github.com/RobertHildebrand/AI-papers/blob/{revision}/{key}/{source}.tex#L{a}-L{b}'
+ return f'https://github.com/RobertHildebrand/AI-papers/blob/{pin}/{key}/{source}.tex#L{a}-L{b}'
 def highlights(key):
  links=''.join(f'<li><a href="#result-{slug}">{name}</a><p>{text}</p></li>' for slug,kind,name,text,*_ in results[key][:2])
  return f'<div class="highlights"><div class="eyebrow">Selected results</div><ul>{links}</ul><a href="#results-{key}">All {len(results[key])} entries for this paper →</a></div>'

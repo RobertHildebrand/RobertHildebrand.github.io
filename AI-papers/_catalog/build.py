@@ -42,8 +42,9 @@ for i,(key,topic,title,summary,result,steps,scope,notes) in enumerate(papers,1):
  if key in lean_paths:actions.append(link(key,lean_paths[key],'Lean'))
  if key=='graphic-tsp':actions.append(link(key,'lean/TSP/Epsilon.lean','Lean for Theorem 1A'))
  checks={'scored-dfs':'check_scored.py','lattice-flags':'check-edges.py','gradient-polytopes':'example.py','quantitative-helly':'code','reverse-convex-eth':'verify_reduction.py'}
+ if key=='dfs-leaves':actions.extend([link(key,'check_leaves.py','DFS checker'),link(key,'check_repair.py','Matching checker')])
  if key in checks:actions.append(link(key,checks[key],'Code'))
- label='Proof step' if key in ('slope-theorem','graphic-tsp') else 'Key lemma'
+ label='Proof step' if key in ('slope-theorem','graphic-tsp','dfs-leaves') else 'Key lemma'
  out+=f'''<article id="{key}" data-topic="{topic}"><div class="entry">
  <div class="number">{i:02d}</div><div class="copy"><div class="topic">{topic}</div>
  <h2><a href="#{key}">{title}</a></h2><p>{summary}</p>

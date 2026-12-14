@@ -7,6 +7,7 @@ assert len({r[0] for group in results.values() for r in group})==count
 def anchor(key,source,lines):
  pin={
   'quantitative-helly':'0ccad81e7078c74a8c6bec79f84cd58c2c1cc023',
+  'dfs-leaves':'a1cdf1ea8135b6a57478e524db8a66a0ed5132c8',
   'graphic-tsp':'1a4408261143c809eb1115caef1a6522d576a206',
   'scored-dfs':'1a4408261143c809eb1115caef1a6522d576a206',
  }.get(key,revision)

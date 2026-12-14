@@ -1,6 +1,12 @@
 # Project, topic, title, summary, result, proof steps, scope, companion links
 papers=[]
 def paper(*info):papers.append(info)
+paper('dfs-leaves','Graph algorithms','Greedy depth-first search and graphic routing',
+'How many leaves can a greedy depth-first search produce? On connected simple 4-regular graphs the sharp bound is 4(n+1)/19. A separate scored search leads to a graphic path TSP guarantee. For multiple depots, a matching chooses where each traversal ends and how to restore the required parities.',
+'Using the <a href="#graphic-tsp">three-point tour estimates</a> and the reduction of Traub, Vygen and Zenklusen gives 100643/72629 + η for graphic path TSP for every fixed η &gt; 0. The multi-depot bound depends on the contracted LP value and the cost of parity repair.',
+[('What a skipped neighbor tells us','When a search skips an available neighbor, the chosen child must have at least as many visited neighbors. Counting these comparisons at three thresholds explains why a leaf in a 4-regular graph accounts for at least 19/4 back edges on average.'),
+('Why fixing the tour matters','On the path s–u–v–t with depots s and t, contracting the depots gives a triangle. Its shortest tour costs three. Restoring even degrees costs another three, but doubling just su and vt serves both interior vertices for four.')],
+'The new proofs await independent review. Python checks the equality family, the exact arithmetic and 27,888 small matching costs. Lean covers the earlier tour estimates only.',[])
 paper('graphic-tsp','Graph algorithms','A three-point bound for graphic TSP',
 'How long can a shortest closed walk visiting every vertex be, compared with the cut LP optimum? For connected simple unweighted graphs, this draft lowers the leading coefficient of Gupta, Sohrabi and Tunçel from 14524/10481 to 100643/72629, a reduction of about 0.002305%. A second bound uses the amount by which the LP optimum exceeds the vertex count.',
 'If L ≥ 1.10n, Theorem 1A gives ℓ/L &lt; 1.361774. At that same threshold, the better of the earlier uniform bound and equation (57) gives 1.366478. Both decimals are rounded up.',

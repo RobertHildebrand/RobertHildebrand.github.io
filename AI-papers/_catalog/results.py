@@ -6,6 +6,13 @@ def group(key,source='main'):
   results.setdefault(key,[]).append((slug,kind,title,statement,lines,note))
  return add
 
+r=group('dfs-leaves')
+r('dfs-leaf-bound','Theorem','A sharp leaf bound for greedy DFS','At each step choose an unvisited neighbor with the most visited neighbors. In a connected simple 4-regular graph on n vertices, at most <b>4(n+1)/19</b> vertices have no children. This holds for every root and tie order. For each k ≥ 1, a legal run attains equality with 4k leaves on 19k − 1 vertices.','21-29')
+r('dfs-lift','Theorem','Minimum repair for a fixed contracted tour','Keep all traversals of a fixed tour W after contracting the depots. For an even set R of depots prescribed to have odd degree, the shortest lift with added edges has length <b>|W| + μ(W,R)</b>. A minimum-weight perfect matching computes μ by pairing allowed depot sets at their minimum distance.','280-303')
+r('dfs-path','Theorem','Graphic path TSP with arbitrary endpoints','Using the three-point block estimates and the path reduction of Traub, Vygen and Zenklusen yields a polynomial-time <b>(100643/72629 + η)</b>-approximation for each fixed η &gt; 0. The denominator is the optimum spanning walk length between the prescribed endpoints.','217-230')
+r('dfs-depots','Theorem','A conditional multi-depot guarantee','Let h ≥ 3 and L be the vertex count and cut LP optimum after depot contraction. If <b>L ≥ 1.10h</b> and the tour produced by the three-point algorithm has repair cost at most <b>0.03L</b>, the graphic multi-depot approximation ratio is below 1.391774.','305-333')
+r('dfs-free-lift','Corollary','When contraction preserves the optimum','In each component left after deleting the depots, suppose one depot is adjacent to every vertex in that component having a depot neighbor. Then every contracted tour lifts at the same cost to closed depot walks. The two optimum values agree.','335-336')
+
 r=group('graphic-tsp')
 r('graphic-uniform','Theorem','A uniform bound for graphic TSP','For a connected simple unweighted graph on n ≥ 3 vertices, let ℓ be the shortest closed spanning walk length and L the cut LP optimum. Then <b>72629 ℓ ≤ 100643 L − 56547</b>. For n = 2 the subtraction is 56028.','51-80')
 r('graphic-excess','Theorem','Theorem 1A · A bound in terms of LP excess','For connected simple unweighted graphs with n ≥ 3, let ℓ denote the minimum length of a closed spanning walk and L the cut LP optimum. Suppose <b>L ≥ (1 + ε)n</b> with ε ≥ 0 and put s = ε/(1 + ε). Then ℓ/L is strictly below the minimum of 100643/72629, (14524 − 80s)/10481, (260 − 56s)/187 and (452791 − 105230s)/325476.','98-155')
